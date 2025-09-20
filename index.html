@@ -6,133 +6,234 @@
     <title>Business Operations Tracker</title>
     <!-- SWEETALERT2 SCRIPT -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- GOOGLE FONTS - INTER -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         /* General Styles - Mobile-first defaults */
+        :root {
+            --primary-blue: #1a73e8;
+            --primary-blue-dark: #1669d6;
+            --success-green: #34a853;
+            --success-green-dark: #2c8e47;
+            --warning-orange: #fbbc04;
+            --warning-orange-dark: #e8a000;
+            --danger-red: #ea4335;
+            --danger-red-dark: #cc362d;
+            --light-bg: #f8f9fa;
+            --medium-bg: #e0e0e0;
+            --dark-text: #202124;
+            --medium-text: #5f6368;
+            --light-text: #80868b;
+            --border-color: #cccccc;
+            --card-bg: #ffffff;
+            --shadow-light: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-medium: 0 4px 12px rgba(0, 0, 0, 0.08);
+            /* New colors for expenses and net cash flow */
+            --expense-red: var(--danger-red);
+            --net-flow-green: var(--success-green);
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: #f0f2f5; 
-            color: #1c1e21; 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--light-bg); 
+            color: var(--dark-text); 
             margin: 0; 
-            padding: 10px; /* Default body padding for mobile */
+            padding: 15px;
             line-height: 1.6; 
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
         .container {
             width: 100%; 
-            max-width: 1200px; /* Standard max width for larger screens */
+            max-width: 1200px;
             margin: 0 auto; 
-            background: #fff;
-            padding: 15px; /* Default container padding for mobile */
-            border-radius: 8px; /* Default border-radius for mobile */
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-medium);
         }
         .title-container { 
             display: flex; 
             justify-content: center; 
             align-items: center; 
-            gap: 10px; /* Smaller gap for mobile */
-            margin-bottom: 15px; 
+            gap: 12px;
+            margin-bottom: 20px; 
+            flex-wrap: wrap; 
+            position: relative; 
         }
         h1, h2, h3, h4 { 
-            color: #333; 
+            color: var(--dark-text); 
             text-align: center; 
             margin-top: 0; 
-            margin-bottom: 10px; /* Smaller default margins */
+            margin-bottom: 12px;
+            font-weight: 600;
         }
+        h1 { font-size: 1.8em; }
+        h2 { font-size: 1.5em; }
+        h3 { font-size: 1.2em; text-align: left; margin-top: 25px; margin-bottom: 15px; }
+
         #settings-icon { 
-            font-size: 20px; /* Smaller icon for mobile */
+            font-size: 22px;
             cursor: pointer; 
-            opacity: 0.6; 
-            transition: opacity 0.2s; 
+            opacity: 0.7; 
+            transition: opacity 0.2s, transform 0.2s; 
             user-select: none; 
-            padding: 5px; 
+            padding: 8px; 
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--medium-text);
         }
         #settings-icon:hover { 
             opacity: 1; 
+            transform: rotate(15deg);
+            background-color: rgba(0,0,0,0.05);
         }
 
+        /* New Expenses Button in Title Container */
+        #manage-expenses-in-staff {
+            background-color: var(--medium-text);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.2s, box-shadow 0.2s;
+            box-shadow: var(--shadow-light);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            /* Adjust positioning for mobile */
+            order: 3; 
+            margin-top: 10px;
+            width: 100%; 
+            justify-content: center;
+        }
+        #manage-expenses-in-staff:hover {
+            background-color: #4b4f56;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        /* No disabled styling needed if it's always clickable, but prompts */
+
+
         /* Form & Button Styles */
-        input, select, button {
-            padding: 10px; /* Smaller default padding for inputs/buttons */
-            margin-top: 6px; 
-            margin-bottom: 12px; 
-            border: 1px solid #dddfe2;
-            border-radius: 6px; 
+        input, select, button, textarea {
+            padding: 12px;
+            margin-top: 8px; 
+            margin-bottom: 16px; 
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
             width: 100%; 
             box-sizing: border-box; 
-            font-size: 15px; /* Smaller default font size */
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
         }
         button { 
-            background-color: #1877f2; 
+            background-color: var(--primary-blue); 
             color: white; 
             border: none; 
             cursor: pointer; 
-            font-weight: bold; 
-            transition: background-color 0.2s; 
+            font-weight: 500; 
+            transition: background-color 0.2s, box-shadow 0.2s; 
+            box-shadow: var(--shadow-light);
         }
         button:hover { 
-            background-color: #166fe5; 
+            background-color: var(--primary-blue-dark); 
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
         }
         
         /* View Management */
         #staff-view { 
             display: block; 
         }
-        #owner-dashboard { 
+        #owner-dashboard, #expense-management-modal {
             display: none; 
         }
-        .staff-form { 
+        .staff-form, .expense-form {
             max-width: 500px; 
-            margin: 15px auto; /* Smaller margins for mobile */
-            padding: 15px; /* Smaller padding for mobile */
-            border: 1px solid #e0e0e0; 
-            border-radius: 8px; 
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05); 
+            margin: 20px auto;
+            padding: 25px;
+            border: 1px solid var(--medium-bg); 
+            border-radius: 10px; 
+            box-shadow: var(--shadow-light); 
+            background-color: var(--card-bg);
         }
         
         /* --- Owner Dashboard Specifics --- */
         .dashboard-header { 
-            display: flex; /* Always flex for title and logout */
+            display: flex; 
             justify-content: space-between; 
             align-items: center; 
-            margin-bottom: 15px; 
+            margin-bottom: 20px; 
             padding: 10px 0; 
+            border-bottom: 1px solid var(--medium-bg);
+            flex-wrap: wrap;
         }
-        #analytics-title {
-            text-align: left; /* Aligned left to accommodate logout button */
+        #analytics-title, #expense-modal-title {
+            text-align: left; 
             margin-bottom: 0; 
-            font-size: 1.4em; 
+            font-size: 1.6em; 
             flex-grow: 1; 
-            margin-right: 10px; 
+            margin-right: 15px; 
+            color: var(--dark-text);
+            min-width: 200px; 
         }
-        #logout-button { 
-            background-color: #fa3e3e; 
+        #dashboard-action-buttons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            justify-content: center;
+        }
+        #logout-button, #back-to-analytics-button {
             width: auto; 
-            padding: 8px 15px; 
+            padding: 10px 20px; 
             flex-shrink: 0; 
             margin: 0; 
-            font-size: 0.9em; 
+            font-size: 0.95em; 
+            border-radius: 6px;
         }
-        #back-to-dashboard-button { 
-            background-color: #606770; 
+        #logout-button { 
+            background-color: var(--danger-red); 
+        }
+        #logout-button:hover {
+            background-color: var(--danger-red-dark);
+        }
+        #back-to-analytics-button { 
+            background-color: var(--medium-text);
+        }
+        #back-to-analytics-button:hover {
+            background-color: #4b4f56;
+        }
+
+
+        #back-to-dashboard-button button { 
+            background-color: var(--medium-text); 
             width: auto; 
-            padding: 10px 15px; 
-            max-width: 150px; 
-            display: none; 
-            margin-bottom: 15px;
-            margin-left: auto; 
-            margin-right: auto;
+            padding: 10px 18px; 
+            max-width: 180px; 
+            margin: 0 auto 20px auto;
             font-size: 0.9em; 
+            border-radius: 8px;
+            display: block;
+            box-shadow: var(--shadow-light);
         }
-        #back-to-dashboard-button:hover { 
+        #back-to-dashboard-button button:hover { 
             background-color: #4b4f56; 
         }
         
         /* Business Navigation Buttons (Always side-by-side, compact) */
         .business-nav-buttons { 
             display: flex; 
-            flex-direction: row; /* Always row */
-            gap: 5px; 
-            margin-bottom: 20px; 
+            flex-direction: row; 
+            gap: 8px; 
+            margin-bottom: 25px; 
             flex-wrap: wrap; 
             justify-content: center; 
         }
@@ -140,138 +241,181 @@
             flex-grow: 1; 
             flex-shrink: 1; 
             flex-basis: 0; 
-            background-color: #e4e6eb; 
-            color: #606770;
+            background-color: var(--medium-bg); 
+            color: var(--medium-text);
             border: none; 
-            padding: 8px; 
-            border-radius: 6px; 
-            font-size: 0.85em; 
+            padding: 10px 15px; 
+            border-radius: 8px; 
+            font-size: 0.9em; 
             cursor: pointer;
             text-align: center; 
-            min-width: 70px; 
-            max-width: 120px; 
+            min-width: 80px; 
+            max-width: 150px; 
+            transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+            box-shadow: none;
+        }
+        .business-nav-button:hover {
+            background-color: #d1d4d8;
+            color: var(--dark-text);
+            box-shadow: var(--shadow-light);
         }
         .business-nav-button.active { 
-            background-color: #1877f2; 
+            background-color: var(--primary-blue); 
             color: white; 
-            font-weight: bold; 
+            font-weight: 600; 
+            box-shadow: var(--shadow-medium);
         }
         
         /* Log Controls */
         .log-controls { 
             text-align: center; 
-            margin-top: 20px; 
-            margin-bottom: 0; 
-            border-top: 1px solid #eee; 
-            padding-top: 15px; 
+            margin-top: 25px; 
+            border-top: 1px solid var(--medium-bg); 
+            padding-top: 20px; 
             display: flex; 
             flex-direction: column; 
             align-items: stretch; 
-            gap: 10px; 
-            background-color: #fcfcfc; 
+            gap: 15px; 
+            background-color: var(--light-bg);
             border-radius: 8px;
-            padding: 15px; 
+            padding: 20px; 
         }
         .log-controls label { 
             margin-right: 0; 
             margin-bottom: 5px; 
-            font-weight: bold; 
+            font-weight: 500; 
             flex-shrink: 0; 
             text-align: left; 
+            color: var(--medium-text);
         }
         #month-filter, #export-csv-button { 
-            padding: 8px; 
-            font-size: 0.9em; 
+            padding: 10px 12px; 
+            font-size: 0.95em; 
             width: 100%; 
             margin: 0; 
             max-width: none; 
+            border-radius: 6px;
         }
         #export-csv-button { 
-            background-color: #4CAF50; 
+            background-color: var(--success-green); 
             color: white; 
             border: none; 
-            padding: 10px 15px;
-            border-radius: 6px; 
-            font-size: 0.9em; 
+            padding: 12px 15px;
+            border-radius: 8px; 
+            font-size: 0.95em; 
             cursor: pointer; 
             width: 100%; 
             margin: 0;
             white-space: nowrap; 
             flex-shrink: 0; 
+            font-weight: 600;
         }
         #export-csv-button:hover { 
-            background-color: #45a049; 
+            background-color: var(--success-green-dark); 
         }
         
-        /* --- ENHANCED: Excel-Style Log --- */
-        .log-container { 
-            border: 1px solid #dddfe2; 
-            border-radius: 6px; 
+        /* --- ENHANCED: Performance Breakdown Log --- */
+        #log-search-input {
+            margin-top: 0;
+            margin-bottom: 20px;
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95em;
+            color: var(--dark-text);
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow-light);
+        }
+
+        .log-container, .expense-list-container {
+            border: 1px solid var(--border-color); 
+            border-radius: 8px; 
             overflow: auto; 
             max-height: 400px; 
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05); 
-            background-color: #fff;
+            box-shadow: var(--shadow-light); 
+            background-color: var(--card-bg);
+            margin-bottom: 20px;
         }
-        .transaction-list { 
+        .transaction-list, .expense-transaction-list {
             list-style: none; 
             padding: 0; 
             margin: 0; 
         }
-        .log-header, .transaction-item, .log-totals-row { /* Include totals row in grid */
+        /* Adjusted grid-template-columns for new columns: Date, Gross Sales, Expenses, Net Cash Flow, Collected (Cash), Actions */
+        .log-header, .transaction-item, .log-totals-row { 
             display: grid;
-            /* Order: Date, Cash, Sales, Report, Actions */
-            grid-template-columns: minmax(90px, 1.5fr) minmax(70px, 1fr) minmax(70px, 1fr) minmax(60px, 0.8fr) minmax(30px, 0.4fr); 
-            gap: 8px; 
-            padding: 10px 12px; 
+            grid-template-columns: minmax(80px, 1.1fr) minmax(80px, 1.1fr) minmax(80px, 1.1fr) minmax(90px, 1.2fr) minmax(80px, 1.1fr) minmax(70px, 0.7fr);
+            gap: 10px; 
+            padding: 12px 15px; 
             align-items: center;
-            font-size: 0.85em; 
+            font-size: 0.85em;
         }
         .log-header {
-            background-color: #f5f6f7; 
-            font-weight: bold; 
-            color: #4b4f56;
+            background-color: var(--light-bg); 
+            font-weight: 600; 
+            color: var(--dark-text);
             position: sticky; 
             top: 0; 
             z-index: 10; 
-            border-bottom: 1px solid #e9ebee; 
+            border-bottom: 1px solid var(--medium-bg); 
         }
         .transaction-item { 
-            border-top: 1px solid #e9ebee; 
+            border-top: 1px solid var(--medium-bg); 
             position: relative;
         }
-        .transaction-list li:nth-child(odd):not(.log-header):not(.log-totals-row) { /* Exclude totals row from zebra */
-            background-color: #f7f8fa; 
+        .transaction-list li:nth-child(odd):not(.log-header):not(.log-totals-row) { 
+            background-color: #fcfdfe;
         } 
 
-        /* Totals Row Styling */
+        /* Totals Row Styling - MODIFIED to fit new columns */
         .log-totals-row {
-            background-color: #e6f7ff; /* Light blue background */
-            font-weight: bold;
-            border-top: 2px solid #1877f2; /* Stronger top border */
-            color: #1877f2;
-            padding: 12px 15px; /* Slightly more padding */
+            background-color: #e6f7ff;
+            font-weight: 700;
+            border-top: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            padding: 15px 18px;
             font-size: 0.9em;
-            position: sticky; /* Make it sticky to the bottom if container scrolls */
+            position: sticky; 
             bottom: 0;
             z-index: 9;
-            box-shadow: 0 -2px 5px rgba(0,0,0,0.05); /* Subtle shadow above it */
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.05); 
+            grid-template-columns: minmax(80px, 1.1fr) minmax(80px, 1.1fr) minmax(80px, 1.1fr) minmax(90px, 1.2fr) minmax(80px, 1.1fr) minmax(70px, 0.7fr);
+            gap: 10px;
         }
-        .log-totals-row span:first-child {
+        /* Adjust column spanning for the totals row to consolidate values */
+        .log-totals-row span:first-child { /* "Total for [Month]:" */
+            grid-column: 1; 
             text-align: left;
-            /* Span across Date and Cash columns for "Total for..." label */
-            grid-column: 1 / 3; 
+            color: var(--primary-blue); 
         }
-        .log-totals-row span:nth-child(2) { /* This will be the Total Cash Value */
+        .log-totals-row span:nth-child(2) { /* Total Gross Sales Value */
+            grid-column: 2; 
             text-align: right;
-            color: #1d2129;
-            /* Explicitly place it under the cash column visually */
-            grid-column: 3; 
+            color: var(--success-green);
+            display: block; 
         }
-        /* Hide remaining columns for the totals row */
-        .log-totals-row span:nth-child(3), /* This was the Total Sales value, now hidden */
-        .log-totals-row span:nth-child(4), /* Report */
-        .log-totals-row span:nth-child(5) { /* Actions */
-            display: none; /* Hide these columns in totals row */
+        .log-totals-row span:nth-child(3) { /* Total Expenses Value */
+            grid-column: 3; 
+            text-align: right;
+            color: var(--expense-red);
+            display: block; 
+        }
+        .log-totals-row span:nth-child(4) { /* Total Net Cash Flow Value */
+            grid-column: 4; 
+            text-align: right;
+            color: var(--net-flow-green);
+            display: block; 
+        }
+        .log-totals-row span:nth-child(5) { /* Total Collected (Cash) Value */
+            grid-column: 5; 
+            text-align: right;
+            color: var(--dark-text);
+            display: block; 
+        }
+        /* Hide remaining column for the totals row (Actions) */
+        .log-totals-row span:nth-child(6) { 
+            display: none; 
         }
 
 
@@ -279,167 +423,339 @@
             text-align: right; 
         }
         .sales-color { 
-            color: #31a24c; 
-            font-weight: bold; 
+            color: var(--success-green); 
+            font-weight: 600; 
         }
         .cash-color { 
-            color: #1d2129; 
+            color: var(--dark-text); 
             font-weight: 500; 
         }
+        .orders-color { /* Orders color kept in case it's used elsewhere, but not in main log */
+            color: var(--primary-blue-dark);
+            font-weight: 500;
+        }
+        .expense-color {
+            color: var(--expense-red);
+            font-weight: 600;
+        }
+        .net-cash-flow-color {
+            color: var(--net-flow-green);
+            font-weight: 700;
+        }
 
-        /* Action Buttons within Log (Kebab Menu) */
-        .log-actions-container {
-            position: relative;
-            text-align: center;
-        }
-        .kebab-menu-button {
-            background: none;
+        /* Edit Day Button Styling */
+        .edit-day-btn, .edit-expense-btn, .delete-expense-btn {
+            background-color: var(--warning-orange);
+            color: white;
             border: none;
-            font-size: 1.3em; 
-            color: #606770;
-            cursor: pointer;
-            padding: 2px 5px; 
-            line-height: 1; 
-            margin: 0; 
-            width: auto; 
-            display: inline-block; 
-        }
-        .kebab-menu-button:hover {
-            background-color: #e4e6eb;
-            border-radius: 50%;
-        }
-        .action-menu {
-            display: none;
-            position: absolute;
-            right: 0;
-            top: 80%; 
-            background-color: #fff;
-            border: 1px solid #dddfe2;
+            padding: 8px 10px;
             border-radius: 6px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            z-index: 20; 
-            min-width: 110px; 
-            text-align: left;
-            padding: 3px 0; 
-        }
-        .action-menu.active {
-            display: block;
-        }
-        .action-menu button {
-            display: block;
-            width: 100%;
-            padding: 6px 10px; 
-            background: none;
-            border: none;
-            color: #1c1e21;
-            font-weight: normal;
-            text-align: left;
+            font-size: 0.75em;
             cursor: pointer;
-            font-size: 0.8em; 
-            margin: 0; 
-            border-radius: 0; 
-        }
-        .action-menu button:hover {
-            background-color: #f0f2f5;
-        }
-        .action-menu .edit-log-btn { color: #ff9800; }
-        .action-menu .delete-log-btn { color: #f44336; }
-
-
-        .view-report-btn { 
-            padding: 5px 8px; 
-            font-size: 0.75em; 
-            width: auto; 
-            margin: 0; 
-            border-radius: 5px; 
-            cursor: pointer; 
+            width: auto;
+            margin: 0;
             display: inline-block;
-            background-color: #1877f2; 
-            color: white; 
+            font-weight: 500;
+            box-shadow: var(--shadow-light);
+            transition: background-color 0.2s, box-shadow 0.2s;
+            white-space: nowrap;
         }
-        .view-report-btn:hover:not(:disabled) { background-color: #166fe5; }
-        .view-report-btn:disabled { background-color: #e4e6eb; color: #bec3c9; cursor: not-allowed; }
+        .edit-day-btn:hover, .edit-expense-btn:hover {
+            background-color: var(--warning-orange-dark);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .delete-expense-btn {
+            background-color: var(--danger-red);
+            margin-left: 5px;
+        }
+        .delete-expense-btn:hover {
+            background-color: var(--danger-red-dark);
+        }
+        .action-buttons-group {
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+        }
 
+
+        /* SweetAlert2 Modal Styling */
+        .swal2-popup {
+            font-family: 'Inter', sans-serif;
+            border-radius: 10px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+        .swal2-title {
+            color: var(--dark-text);
+        }
+        .swal2-html-container {
+            color: var(--medium-text);
+        }
+        .swal2-confirm.swal2-styled {
+            background-color: var(--primary-blue) !important;
+            border-radius: 8px !important;
+            font-weight: 500;
+        }
+        .swal2-cancel.swal2-styled {
+            background-color: var(--medium-text) !important;
+            border-radius: 8pt !important;
+            font-weight: 500;
+        }
         .swal2-image-modal .swal2-image { max-width: 90vw !important; max-height: 80vh !important; width: auto; height: auto; }
         
+        /* Cumulative Stats Section - NEW PROFESSIONAL DESIGN (COMPACT) */
+        #cumulative-stats {
+            margin-top: 25px;
+            padding: 15px;
+            background: linear-gradient(135deg, #eef7ff, #fcfdff); 
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            color: var(--dark-text); 
+            text-align: center;
+            border: 1px solid #dae8f5; 
+        }
+        #cumulative-stats h2 {
+            color: var(--primary-blue); 
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            font-weight: 700;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 12px;
+        }
+
+        .stat-card {
+            background-color: var(--card-bg); 
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-light); 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+            justify-content: space-between;
+            min-height: 110px;
+        }
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .stat-icon {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+            color: var(--primary-blue); 
+        }
+
+        .stat-label {
+            font-size: 0.85em;
+            color: var(--medium-text);
+            margin-bottom: 3px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--primary-blue); 
+            margin-bottom: 0px;
+            line-height: 1.2;
+        }
+
+        .stat-sub-label {
+            font-size: 0.75em;
+            color: var(--light-text);
+            font-weight: 400;
+            margin-top: 3px;
+            line-height: 1.2;
+        }
+        
+        /* --- Expense List Specifics --- */
+        .expense-list-header {
+            display: grid;
+            grid-template-columns: minmax(80px, 1fr) minmax(100px, 1.2fr) minmax(80px, 1fr) minmax(120px, 1.5fr) minmax(80px, 1fr); /* Date, Category, Amount, Description, Actions */
+            gap: 10px;
+            padding: 12px 15px;
+            background-color: var(--light-bg);
+            font-weight: 600;
+            color: var(--dark-text);
+            border-bottom: 1px solid var(--medium-bg);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            font-size: 0.85em;
+        }
+
+        .expense-item {
+            display: grid;
+            grid-template-columns: minmax(80px, 1fr) minmax(100px, 1.2fr) minmax(80px, 1fr) minmax(120px, 1.5fr) minmax(80px, 1fr);
+            gap: 10px;
+            padding: 10px 15px;
+            border-top: 1px solid var(--medium-bg);
+            align-items: center;
+            font-size: 0.8em;
+        }
+        .expense-transaction-list li:nth-child(odd):not(.expense-list-header) {
+            background-color: #fcfdfe;
+        }
+        .expense-item .text-right {
+            text-align: right;
+        }
         /* --- DESKTOP / TABLET RESPONSIVENESS (Overrides for larger screens) --- */
+        @media (min-width: 600px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px; 
+            }
+            .log-header, .transaction-item, .log-totals-row { 
+                grid-template-columns: minmax(90px, 1.1fr) minmax(90px, 1.1fr) minmax(90px, 1.1fr) minmax(100px, 1.2fr) minmax(90px, 1.1fr) minmax(80px, 0.7fr);
+                font-size: 0.9em;
+            }
+            .log-totals-row {
+                font-size: 0.95em;
+            }
+            .expense-list-header, .expense-item {
+                grid-template-columns: minmax(90px, 1fr) minmax(110px, 1.2fr) minmax(90px, 1fr) minmax(140px, 1.5fr) minmax(90px, 1fr);
+                font-size: 0.85em;
+            }
+            /* Adjust title container for larger screens */
+            .title-container {
+                justify-content: space-between;
+                flex-wrap: nowrap;
+            }
+            .title-container h1 {
+                flex-grow: 1;
+                text-align: center;
+            }
+            #manage-expenses-in-staff {
+                order: initial;
+                width: auto;
+                margin-top: 0;
+                position: absolute; 
+                left: 0;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+        }
+        @media (min-width: 900px) {
+             .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .log-header, .transaction-item, .log-totals-row { 
+                grid-template-columns: minmax(100px, 1.1fr) minmax(100px, 1.1fr) minmax(100px, 1.1fr) minmax(110px, 1.2fr) minmax(100px, 1.1fr) minmax(90px, 0.7fr);
+                padding: 15px 20px;
+                font-size: 0.95em;
+            }
+            .log-totals-row {
+                font-size: 1em;
+            }
+            .expense-list-header, .expense-item {
+                grid-template-columns: minmax(100px, 1fr) minmax(120px, 1.2fr) minmax(100px, 1fr) minmax(160px, 1.5fr) minmax(100px, 1fr);
+                font-size: 0.9em;
+            }
+             #manage-expenses-in-staff {
+                left: 30px;
+            }
+        }
+        @media (min-width: 1100px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr); 
+                gap: 18px;
+            }
+            .log-header, .transaction-item, .log-totals-row { 
+                grid-template-columns: 1.1fr 1.1fr 1.1fr 1.2fr 1.1fr 0.7fr;
+                padding: 15px 20px;
+                font-size: 1em;
+            }
+            .log-totals-row {
+                font-size: 1.05em;
+            }
+            .expense-list-header, .expense-item {
+                grid-template-columns: 1fr 1.2fr 1fr 1.5fr 1fr;
+                padding: 12px 20px;
+                font-size: 0.95em;
+            }
+        }
+
         @media (min-width: 769px) {
             body { 
-                padding: 20px; 
+                padding: 30px; 
             }
             .container { 
-                padding: 25px 30px; 
-                border-radius: 10px; 
+                padding: 30px 40px; 
+                border-radius: 12px; 
             }
             .title-container { 
-                gap: 15px; 
-                margin-bottom: 20px; 
+                gap: 20px; 
+                margin-bottom: 25px; 
             }
-            h1 { font-size: 2em; } 
-            #settings-icon { font-size: 24px; }
+            h1 { font-size: 2.2em; } 
+            #settings-icon { font-size: 28px; }
 
             /* Dashboard Header */
             .dashboard-header { 
-                margin-bottom: 20px; 
+                margin-bottom: 25px; 
                 padding: 15px 0; 
+                flex-wrap: nowrap;
             }
-            #analytics-title {
+            #analytics-title, #expense-modal-title {
                 font-size: 2em; 
             }
-            #logout-button { 
-                padding: 10px 20px; 
-                max-width: 120px; 
+            #logout-button, #back-to-analytics-button { 
+                padding: 12px 25px; 
+                max-width: 170px; 
                 font-size: 1em; 
-                margin-left: 20px; 
             }
+            #dashboard-action-buttons {
+                gap: 15px;
+                margin-top: 0;
+                justify-content: flex-end;
+            }
+
 
             /* Business Nav Buttons - Desktop: horizontal */
             .business-nav-buttons { 
-                gap: 10px; 
-                margin-bottom: 30px; 
+                gap: 12px; 
+                margin-bottom: 35px; 
             }
             .business-nav-button { 
-                padding: 12px; 
+                padding: 14px; 
                 font-size: 1em; 
-                min-width: 120px; 
-                max-width: 180px; 
+                min-width: 130px; 
+                max-width: 190px; 
             }
 
             /* Log Controls - Desktop: horizontal */
             .log-controls { 
                 flex-direction: row; 
-                gap: 15px; 
+                justify-content: flex-end;
+                gap: 20px; 
                 margin-bottom: 0; 
-                padding-top: 20px; 
+                padding-top: 25px; 
             }
             .log-controls label { 
                 margin-bottom: 0; 
-                text-align: center; 
+                text-align: right; 
+                align-self: center;
             }
             #month-filter, #export-csv-button { 
-                padding: 10px; 
+                padding: 12px; 
                 font-size: 1em; 
                 width: auto; 
-                max-width: 150px; 
+                max-width: 160px; 
+                flex-grow: 0;
+                flex-shrink: 0;
             }
 
             /* Log Table */
             .log-container { 
-                max-height: 500px; 
+                max-height: 550px; 
             }
-            .log-header, .transaction-item, .log-totals-row {
-                grid-template-columns: 1.8fr 1.2fr 1.2fr 1fr 0.5fr; 
-                gap: 10px; 
-                padding: 12px 15px; 
-                font-size: 0.9em; 
-            }
-            .log-totals-row span:first-child {
-                grid-column: 1 / 3;
-            }
-            .kebab-menu-button { font-size: 1.5em; padding: 2px 8px; }
-            .action-menu { top: 100%; min-width: 120px; padding: 5px 0; }
-            .action-menu button { padding: 8px 15px; font-size: 0.9em; }
-            .view-report-btn { padding: 6px 10px; font-size: 0.8em; }
         }
     </style>
 </head>
@@ -447,19 +763,22 @@
     <div class="container">
         <!-- STAFF VIEW -->
         <div id="staff-view">
-            <div class="title-container"><h1>Daily Business Report</h1><span id="settings-icon" title="Owner Login">⚙️</span></div>
+            <div class="title-container">
+                <button id="manage-expenses-in-staff">💸 Manage Expenses</button> 
+                <h1>Daily Business Report</h1>
+                <span id="settings-icon" title="Owner Login">⚙️</span>
+            </div>
             <div id="back-to-dashboard-button" style="display: none;">
                 <button id="back-button">← Back to Dashboard</button>
             </div>
             <div class="staff-form">
                 <form id="data-entry-form">
-                    <input type="hidden" id="edit-entry-id"> <!-- Hidden field for edit ID -->
+                    <input type="hidden" id="edit-entry-id">
                     <label for="business-select">Select Business:</label>
                     <select id="business-select" required><option value="" disabled selected>Choose...</option><option>Laundry</option><option>Bakery</option><option>Rice</option></select>
                     <label for="entry-date">Date:</label><input type="date" id="entry-date" required>
-                    <label for="total-sales">Total Sales for Today:</label><input type="number" id="total-sales" placeholder="e.g., 1500.50" min="0" step="0.01" required>
-                    <label for="cash-on-hand">Cash on Hand:</label><input type="number" id="cash-on-hand" placeholder="e.g., 2150.25" min="0" step="0.01" required>
-                    <label for="report-upload">Upload Picture Report (Optional):</label><input type="file" id="report-upload" accept="image/*">
+                    <label for="total-sales">Gross Sales for Today:</label><input type="number" id="total-sales" placeholder="e.g., 1500.50" min="0" step="0.01" required>
+                    <label for="cash-on-hand">Cash Collected (on hand):</label><input type="number" id="cash-on-hand" placeholder="e.g., 2150.25" min="0" step="0.01" required>
                     <button type="submit" id="submit-report-button">Submit Report</button>
                 </form>
             </div>
@@ -469,7 +788,9 @@
         <div id="owner-dashboard">
             <div class="dashboard-header">
                 <h1 id="analytics-title">Business Analytics</h1>
-                <button id="logout-button">Logout</button>
+                <div id="dashboard-action-buttons">
+                    <button id="logout-button">Logout</button>
+                </div>
             </div>
             
             <div class="business-nav-buttons">
@@ -477,6 +798,48 @@
                 <button class="business-nav-button" data-business="Bakery">Bakery</button>
                 <button class="business-nav-button" data-business="Rice">Rice</button>
             </div>
+
+            <!-- Cumulative Stats Section -->
+            <div id="cumulative-stats">
+                <h2>Cumulative Business Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📅</div> 
+                        <p class="stat-label" id="monthly-sales-label">Monthly Gross Sales</p>
+                        <p class="stat-value" id="monthly-total-sales">₱0.00</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💸</div>
+                        <p class="stat-label">Monthly Expenses</p>
+                        <p class="stat-value" id="monthly-total-expenses">₱0.00</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <p class="stat-label">Monthly Net Cash Flow</p>
+                        <p class="stat-value" id="monthly-net-cash-flow">₱0.00</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📈</div> 
+                        <p class="stat-label">Average Daily Sales</p>
+                        <p class="stat-value" id="average-daily-sales">₱0.00</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div> 
+                        <p class="stat-label">Highest Daily Sales</p>
+                        <p class="stat-value" id="highest-daily-sales">₱0.00</p>
+                        <p class="stat-sub-label" id="highest-sales-date">(N/A)</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📉</div> 
+                        <p class="stat-label">Lowest Daily Sales</p>
+                        <p class="stat-value" id="lowest-daily-sales">₱0.00</p>
+                        <p class="stat-sub-label" id="lowest-sales-date">(N/A)</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="text-align: left; margin-top: 30px; margin-bottom: 10px; color: var(--dark-text);">Performance Breakdown</h3>
+            <input type="text" id="log-search-input" placeholder="Search all transactions in this month...">
 
             <div id="log-container" class="log-container">
                 <ul id="analytics-log-list" class="transaction-list"></ul>
@@ -489,35 +852,64 @@
                 <button id="export-csv-button">Export Log</button>
             </div>
         </div>
+
+        <!-- NEW: EXPENSE MANAGEMENT MODAL/SECTION (now a full view) -->
+        <div id="expense-management-modal">
+            <div class="dashboard-header">
+                <h1 id="expense-modal-title">Manage Expenses for <span id="current-expense-business"></span></h1>
+                <button id="back-to-analytics-button">← Back to Analytics</button>
+            </div>
+
+            <div class="expense-form">
+                <h3>Add/Edit Expense</h3>
+                <form id="expense-entry-form">
+                    <input type="hidden" id="edit-expense-id">
+                    <label for="expense-date">Date:</label>
+                    <input type="date" id="expense-date" required>
+                    <label for="expense-business-select">Business:</label>
+                    <select id="expense-business-select" required disabled><option value="" disabled selected>Choose...</option><option>Laundry</option><option>Bakery</option><option>Rice</option></select>
+                    <label for="expense-category">Category:</label>
+                    <select id="expense-category" required>
+                        <option value="" disabled selected>Select Category</option>
+                        <option>Delivery</option>
+                        <option>Supplies</option>
+                        <option>Rent</option>
+                        <option>Utilities</option>
+                        <option>Salaries</option>
+                        <option>Maintenance</option>
+                        <option>Other</option>
+                    </select>
+                    <label for="expense-amount">Amount:</label>
+                    <input type="number" id="expense-amount" placeholder="e.g., 150.00" min="0" step="0.01" required>
+                    <label for="expense-description">Description (Optional):</label>
+                    <textarea id="expense-description" rows="3" placeholder="e.g., Gasoline for delivery vehicle"></textarea>
+                    <button type="submit" id="submit-expense-button">Add Expense</button>
+                </form>
+            </div>
+
+            <h3 style="text-align: left; margin-top: 30px; margin-bottom: 10px; color: var(--dark-text);">Individual Expenses for <span id="expense-list-month"></span></h3>
+            <div id="expense-list-container" class="expense-list-container">
+                <ul id="individual-expense-list" class="expense-transaction-list">
+                    <li class="expense-list-header">
+                        <span>Date</span>
+                        <span>Category</span>
+                        <span class="text-right">Amount</span>
+                        <span>Description</span>
+                        <span style="text-align:center;">Actions</span>
+                    </li>
+                    <!-- Expense items will be loaded here -->
+                </ul>
+            </div>
+        </div>
+
     </div>
 
 <script type="module">
-    // Import the functions you need from the SDKs you need
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js";
-    import { getFirestore, collection, query, where, orderBy, getDocs, doc, getDoc, updateDoc, deleteDoc, addDoc } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js";
-    import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-storage.js";
-
-    // Your web app's Firebase configuration (PASTED HERE)
-    const firebaseConfig = {
-      apiKey: "AIzaSyDRpEBeHAh4WUbv-SKvcdDiy-ALbUs_Tt0",
-      authDomain: "businesstrackerapp-d4eff.firebaseapp.com",
-      projectId: "businesstrackerapp-d4eff",
-      storageBucket: "businesstrackerapp-d4eff.firebasestorage.app",
-      messagingSenderId: "318052949079",
-      appId: "1:318052949079:web:5d1c83c62a43704c555712",
-      measurementId: "G-6WBYRP9S6V" // Optional, if not using analytics you can remove this
-    };
-
-    // Initialize Firebase
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const storage = getStorage(app);
-    const reportsCollectionRef = collection(db, 'reports'); // Reference to your Firestore collection
-
-document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', () => {
     // --- ELEMENTS ---
     const staffView = document.getElementById('staff-view');
     const ownerDashboard = document.getElementById('owner-dashboard');
+    const expenseManagementModal = document.getElementById('expense-management-modal');
     const dataEntryForm = document.getElementById('data-entry-form');
     const logoutButton = document.getElementById('logout-button');
     const settingsIcon = document.getElementById('settings-icon');
@@ -529,144 +921,435 @@ document.addEventListener('DOMContentLoaded', () => {
     const editEntryIdInput = document.getElementById('edit-entry-id');
     const backToDashboardButtonContainer = document.getElementById('back-to-dashboard-button');
     const backButton = document.getElementById('back-button');
+    const logSearchInput = document.getElementById('log-search-input');
 
-    const OWNER_PASSWORD = 'root'; // WARNING: Not secure for production. Use Firebase Auth!
+    // New expense management elements
+    const manageExpensesInStaffButton = document.getElementById('manage-expenses-in-staff');
+    const backToAnalyticsButton = document.getElementById('back-to-analytics-button');
+    const expenseEntryForm = document.getElementById('expense-entry-form');
+    const submitExpenseButton = document.getElementById('submit-expense-button');
+    const editExpenseIdInput = document.getElementById('edit-expense-id');
+    const expenseDateInput = document.getElementById('expense-date');
+    const expenseBusinessSelect = document.getElementById('expense-business-select');
+    const expenseCategorySelect = document.getElementById('expense-category');
+    const expenseAmountInput = document.getElementById('expense-amount');
+    const expenseDescriptionInput = document.getElementById('expense-description');
+    const individualExpenseList = document.getElementById('individual-expense-list');
+    const currentExpenseBusinessSpan = document.getElementById('current-expense-business');
+    const expenseListMonthSpan = document.getElementById('expense-list-month');
 
-    // --- DATA HANDLING ---
-    // getStoredData and setStoredData are NO LONGER USED with Firestore
+    // Cumulative Stats elements
+    const monthlyTotalSalesSpan = document.getElementById('monthly-total-sales');
+    const monthlySalesLabel = document.getElementById('monthly-sales-label');
+    const monthlyTotalExpensesSpan = document.getElementById('monthly-total-expenses');
+    const monthlyNetCashFlowSpan = document.getElementById('monthly-net-cash-flow');
+    const averageDailySalesSpan = document.getElementById('average-daily-sales');
+    const highestDailySalesSpan = document.getElementById('highest-daily-sales');
+    const highestSalesDateSpan = document.getElementById('highest-sales-date');
+    const lowestDailySalesSpan = document.getElementById('lowest-daily-sales');
+    const lowestSalesDateSpan = document.getElementById('lowest-sales-date');
+
+    const OWNER_PASSWORD = 'root'; // WARNING: Not secure for production. Use Firebase Auth or similar!
+    let activeDashboardBusiness = ''; // To keep track of the currently selected business in the dashboard
+    let loggedInAsOwner = false; // New flag for owner login status
+
+    // --- LOCAL STORAGE FUNCTIONS ---
+    function getStoredReports() {
+        const data = localStorage.getItem('businessReports');
+        return data ? JSON.parse(data) : [];
+    }
+
+    function setStoredReports(data) {
+        localStorage.setItem('businessReports', JSON.stringify(data));
+    }
+
+    function getStoredExpenses() {
+        const data = localStorage.getItem('businessExpenses');
+        return data ? JSON.parse(data) : [];
+    }
+
+    function setStoredExpenses(data) {
+        localStorage.setItem('businessExpenses', JSON.stringify(data));
+    }
     
-    // Date format remains "Mon. Day Year" (e.g., "Sept. 1 2025")
     const formatDate = (dateString) => {
-        const date = new Date(dateString + 'T00:00:00'); // Avoid timezone issues
+        if (!dateString) return 'N/A';
+        const date = new Date(dateString + 'T00:00:00');
         const formatted = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(date);
-        return formatted.replace(/, (\d{4})/, ' $1'); // Removes comma before year, e.g., "Sept. 1 2025"
+        return formatted.replace(/, (\d{4})/, ' $1');
     };
+
+    const currencyFormatter = new Intl.NumberFormat('en-PH', {
+        style: 'currency',
+        currency: 'PHP',
+        minimumFractionDigits: 2,
+    });
 
     // --- ANALYTICS VIEW LOGIC ---
     async function renderAnalyticsLog(businessName, month) {
         logList.innerHTML = `<li class="log-header">
                                 <span>Date</span>
-                                <span class="text-right">Cash on Hand</span> 
-                                <span class="text-right">Total Sales</span> 
-                                <span style="text-align:center;">Report</span>
+                                <span class="text-right">Gross Sales</span> 
+                                <span class="text-right">Expenses</span>
+                                <span class="text-right">Net Cash Flow</span>
+                                <span class="text-right">Cash Collected</span> 
                                 <span style="text-align:center;">Actions</span>
                             </li>`;
         
         try {
-            // Firestore query for documents in the selected month
-            const startDate = month + '-01';
-            const year = parseInt(month.substring(0, 4));
-            const monthNum = parseInt(month.substring(5, 7));
-            const nextMonthDate = new Date(year, monthNum, 1); // JS months are 0-indexed
-            const endDate = nextMonthDate.toISOString().slice(0, 7) + '-01'; // Start of next month
-            
-            const q = query(
-                reportsCollectionRef,
-                where('business', '==', businessName),
-                where('date', '>=', startDate),
-                where('date', '<', endDate), 
-                orderBy('date', 'desc')
-            );
+            const allReports = getStoredReports();
+            const allExpenses = getStoredExpenses();
 
-            const querySnapshot = await getDocs(q);
+            const filterDate = new Date(month + '-01T00:00:00');
 
-            if (querySnapshot.empty) {
+            const filteredReports = allReports.filter(item => {
+                const itemDate = new Date(item.date + 'T00:00:00');
+                return item.business === businessName &&
+                       itemDate.getFullYear() === filterDate.getFullYear() &&
+                       itemDate.getMonth() === filterDate.getMonth();
+            });
+
+            const filteredExpenses = allExpenses.filter(item => {
+                const itemDate = new Date(item.date + 'T00:00:00');
+                return item.business === businessName &&
+                       itemDate.getFullYear() === filterDate.getFullYear() &&
+                       itemDate.getMonth() === filterDate.getMonth();
+            });
+
+            const dailyExpensesMap = new Map();
+            filteredExpenses.forEach(exp => {
+                dailyExpensesMap.set(exp.date, (dailyExpensesMap.get(exp.date) || 0) + exp.amount);
+            });
+
+            const allDates = new Set();
+            filteredReports.forEach(report => allDates.add(report.date));
+            dailyExpensesMap.forEach((_amount, date) => allDates.add(date));
+
+            const sortedDates = Array.from(allDates).sort((a, b) => new Date(b) - new Date(a));
+
+            if (sortedDates.length === 0) {
                 const emptyLi = document.createElement('li');
                 emptyLi.innerHTML = `No entries found for this month.`;
                 emptyLi.style.textAlign = 'center';
                 emptyLi.style.padding = '20px';
-                emptyLi.style.color = '#606770';
+                emptyLi.style.color = 'var(--medium-text)';
                 logList.appendChild(emptyLi);
+
+                const totalsLi = document.createElement('li');
+                totalsLi.className = 'log-totals-row';
+                totalsLi.innerHTML = `
+                    <span>Total for ${new Date(month + '-01').toLocaleString('en-US', { month: 'long', year: 'numeric' })}:</span>
+                    <span class="text-right">${currencyFormatter.format(0)}</span>
+                    <span class="text-right">${currencyFormatter.format(0)}</span>
+                    <span class="text-right">${currencyFormatter.format(0)}</span>
+                    <span class="text-right">${currencyFormatter.format(0)}</span>
+                    <span></span> 
+                `;
+                logList.appendChild(totalsLi);
+                
+                monthlyTotalSalesSpan.textContent = currencyFormatter.format(0);
+                monthlySalesLabel.textContent = `Total for ${new Date(month + '-01').toLocaleString('en-US', { month: 'long', year: 'numeric' })}: Gross Sales`;
+                monthlyTotalExpensesSpan.textContent = currencyFormatter.format(0);
+                monthlyNetCashFlowSpan.textContent = currencyFormatter.format(0);
+                renderCumulativeStats(businessName);
                 return;
             }
             
-            let currentMonthTotalCash = 0;
+            let currentMonthTotalCashCollected = 0;
+            let currentMonthTotalGrossSales = 0;
+            let currentMonthTotalExpenses = 0;
 
-            querySnapshot.forEach(documentSnapshot => {
-                const item = { id: documentSnapshot.id, ...documentSnapshot.data() }; 
+            sortedDates.forEach(date => {
+                const reportForDate = filteredReports.find(item => item.date === date);
+                const dailyTotalExpenses = dailyExpensesMap.get(date) || 0;
 
-                currentMonthTotalCash += item.cashOnHand;
+                const sales = reportForDate ? reportForDate.sales : 0;
+                const cashOnHand = reportForDate ? reportForDate.cashOnHand : 0;
+                const netCashFlow = sales - dailyTotalExpenses;
+
+                currentMonthTotalGrossSales += sales;
+                currentMonthTotalCashCollected += cashOnHand;
+                currentMonthTotalExpenses += dailyTotalExpenses;
 
                 const li = document.createElement('li');
                 li.className = 'transaction-item';
-                const reportButtonHTML = item.imageUrl 
-                    ? `<button class="view-report-btn" data-img-src="${item.imageUrl}">View</button>`
-                    : `<button class="view-report-btn" disabled>N/A</button>`;
                 
                 li.innerHTML = `
-                    <span>${formatDate(item.date)}</span>
-                    <span class="text-right cash-color">₱${item.cashOnHand.toFixed(2)}</span> 
-                    <span class="text-right sales-color">₱${item.sales.toFixed(2)}</span> 
-                    <span style="text-align:center;">${reportButtonHTML}</span>
-                    <span class="log-actions-container">
-                        <button class="kebab-menu-button">⋮</button>
-                        <div class="action-menu">
-                            <button class="edit-log-btn" data-id="${item.id}" data-business="${item.business}">Edit</button>
-                            <button class="delete-log-btn" data-id="${item.id}" data-business="${item.business}">Delete</button>
-                        </div>
+                    <span>${formatDate(date)}</span>
+                    <span class="text-right sales-color">${currencyFormatter.format(sales)}</span> 
+                    <span class="text-right expense-color">${currencyFormatter.format(dailyTotalExpenses)}</span>
+                    <span class="text-right net-cash-flow-color">${currencyFormatter.format(netCashFlow)}</span>
+                    <span class="text-right cash-color">${currencyFormatter.format(cashOnHand)}</span> 
+                    <span style="text-align:center;">
+                        ${reportForDate ? `<button class="edit-day-btn" data-id="${reportForDate.id}" data-business="${reportForDate.business}">Edit Day</button>` : `N/A`}
                     </span>`;
                 logList.appendChild(li);
             });
 
-            // Append the totals row - ONLY CASH ON HAND TOTAL
+            monthlyTotalSalesSpan.textContent = currencyFormatter.format(currentMonthTotalGrossSales);
+            monthlySalesLabel.textContent = `Total for ${new Date(month + '-01').toLocaleString('en-US', { month: 'long', year: 'numeric' })}: Gross Sales`;
+            monthlyTotalExpensesSpan.textContent = currencyFormatter.format(currentMonthTotalExpenses);
+            monthlyNetCashFlowSpan.textContent = currencyFormatter.format(currentMonthTotalGrossSales - currentMonthTotalExpenses);
+
             const totalsLi = document.createElement('li');
             totalsLi.className = 'log-totals-row';
             totalsLi.innerHTML = `
                 <span>Total for ${new Date(month + '-01').toLocaleString('en-US', { month: 'long', year: 'numeric' })}:</span>
-                <span class="text-right">₱${currentMonthTotalCash.toFixed(2)}</span>
-                <span></span> <!-- Empty for Total Sales column -->
-                <span></span> <!-- Empty for Report column -->
-                <span></span> <!-- Empty for Actions column -->
+                <span class="text-right">${currencyFormatter.format(currentMonthTotalGrossSales)}</span>
+                <span class="text-right">${currencyFormatter.format(currentMonthTotalExpenses)}</span>
+                <span class="text-right">${currencyFormatter.format(currentMonthTotalGrossSales - currentMonthTotalExpenses)}</span>
+                <span class="text-right">${currencyFormatter.format(currentMonthTotalCashCollected)}</span> 
+                <span></span> 
             `;
             logList.appendChild(totalsLi);
 
+            renderCumulativeStats(businessName);
+
         } catch (error) {
-            console.error("Error fetching documents: ", error);
-            Swal.fire('Error', 'Could not load reports. Please check your internet connection and Firebase setup.', 'error');
+            console.error("Error fetching reports from local storage: ", error);
+            Swal.fire('Error', 'Could not load reports from local storage.', 'error');
         }
     }
 
+    // --- CUMULATIVE BUSINESS STATISTICS ---
+    async function renderCumulativeStats(businessName) {
+        try {
+            const allReports = getStoredReports();
+            const businessReports = allReports.filter(item => item.business === businessName);
+
+            let totalSalesForAllTimeForAvg = 0; 
+            let totalDays = 0;
+            let highestSales = -Infinity;
+            let lowestSales = Infinity;
+            let highestSalesDate = 'N/A';
+            let lowestSalesDate = 'N/A';
+
+            if (businessReports.length > 0) {
+                const uniqueReportDates = new Set(businessReports.map(report => report.date));
+                totalDays = uniqueReportDates.size;
+
+                businessReports.forEach(item => {
+                    totalSalesForAllTimeForAvg += item.sales;
+
+                    if (item.sales > highestSales) {
+                        highestSales = item.sales;
+                        highestSalesDate = item.date;
+                    }
+                    if (item.sales < lowestSales) {
+                        lowestSales = item.sales;
+                        lowestSalesDate = item.date;
+                    }
+                });
+            }
+
+            const averageDailySales = totalDays > 0 ? (totalSalesForAllTimeForAvg / totalDays) : 0;
+
+            averageDailySalesSpan.textContent = currencyFormatter.format(averageDailySales);
+            highestDailySalesSpan.textContent = currencyFormatter.format(highestSales === -Infinity ? 0 : highestSales);
+            highestSalesDateSpan.textContent = highestSalesDate === 'N/A' ? 'N/A' : formatDate(highestSalesDate);
+            lowestDailySalesSpan.textContent = currencyFormatter.format(lowestSales === Infinity ? 0 : lowestSales);
+            lowestSalesDateSpan.textContent = lowestSalesDate === 'N/A' ? 'N/A' : formatDate(lowestSalesDate);
+
+        } catch (error) {
+            console.error("Error calculating cumulative stats:", error);
+            Swal.fire('Error', 'Could not load cumulative statistics.', 'error');
+        }
+    }
+
+    // --- EXPENSE MANAGEMENT LOGIC ---
+    async function renderIndividualExpenseList(businessName, month) {
+        individualExpenseList.innerHTML = `<li class="expense-list-header">
+                                            <span>Date</span>
+                                            <span>Category</span>
+                                            <span class="text-right">Amount</span>
+                                            <span>Description</span>
+                                            <span style="text-align:center;">Actions</span>
+                                        </li>`;
+        try {
+            const allExpenses = getStoredExpenses();
+            const filterDate = new Date(month + '-01T00:00:00');
+
+            const filteredExpenses = allExpenses.filter(item => {
+                const itemDate = new Date(item.date + 'T00:00:00');
+                return item.business === businessName &&
+                       itemDate.getFullYear() === filterDate.getFullYear() &&
+                       itemDate.getMonth() === filterDate.getMonth();
+            }).sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            if (filteredExpenses.length === 0) {
+                const emptyLi = document.createElement('li');
+                emptyLi.innerHTML = `No individual expenses found for this month.`;
+                emptyLi.style.textAlign = 'center';
+                emptyLi.style.padding = '20px';
+                emptyLi.style.color = 'var(--medium-text)';
+                individualExpenseList.appendChild(emptyLi);
+                return;
+            }
+
+            filteredExpenses.forEach(exp => {
+                const li = document.createElement('li');
+                li.className = 'expense-item';
+                li.innerHTML = `
+                    <span>${formatDate(exp.date)}</span>
+                    <span>${exp.category}</span>
+                    <span class="text-right expense-color">${currencyFormatter.format(exp.amount)}</span>
+                    <span>${exp.description || '—'}</span>
+                    <span class="action-buttons-group">
+                        <button class="edit-expense-btn" data-id="${exp.id}" data-business="${exp.business}">Edit</button>
+                        <button class="delete-expense-btn" data-id="${exp.id}">Delete</button>
+                    </span>
+                `;
+                individualExpenseList.appendChild(li);
+            });
+
+        } catch (error) {
+            console.error("Error fetching individual expenses: ", error);
+            Swal.fire('Error', 'Could not load individual expenses.', 'error');
+        }
+    }
+
+    expenseEntryForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const business = expenseBusinessSelect.value;
+        const date = expenseDateInput.value;
+        const category = expenseCategorySelect.value;
+        const amount = parseFloat(expenseAmountInput.value);
+        const description = expenseDescriptionInput.value.trim();
+
+        if (!business || !date || !category || isNaN(amount) || amount <= 0) {
+            Swal.fire('Error', 'Please fill out all required expense fields with valid numbers.', 'error');
+            return;
+        }
+
+        const expenseData = { business, date, category, amount, description };
+        const editId = editExpenseIdInput.value;
+
+        Swal.fire({
+            title: editId ? 'Updating Expense...' : 'Adding Expense...',
+            allowOutsideClick: false,
+            didOpen: () => Swal.showLoading()
+        });
+
+        try {
+            let allExpenses = getStoredExpenses();
+
+            if (editId) {
+                const expenseIndex = allExpenses.findIndex(exp => exp.id === editId);
+                if (expenseIndex > -1) {
+                    allExpenses[expenseIndex] = { ...allExpenses[expenseIndex], ...expenseData };
+                    setStoredExpenses(allExpenses);
+                    Swal.fire({ title: 'Success!', text: 'Expense updated successfully.', icon: 'success', timer: 2000, showConfirmButton: false });
+                } else {
+                    Swal.fire('Error', 'Expense not found for update.', 'error');
+                }
+            } else {
+                expenseData.id = Date.now().toString();
+                allExpenses.push(expenseData);
+                setStoredExpenses(allExpenses);
+                Swal.fire({ title: 'Success!', text: 'Expense added successfully.', icon: 'success', timer: 2000, showConfirmButton: false });
+            }
+            
+            resetExpenseFormState();
+            const currentMonthSelected = monthFilter.value;
+            renderIndividualExpenseList(activeDashboardBusiness, currentMonthSelected);
+            renderAnalyticsLog(activeDashboardBusiness, currentMonthSelected);
+        } catch (error) {
+            console.error("Error submitting/updating expense:", error);
+            Swal.fire('Error', `Failed to submit expense: ${error.message}`, 'error');
+        }
+    });
+
+    individualExpenseList.addEventListener('click', async (e) => {
+        if (e.target.classList.contains('edit-expense-btn')) {
+            const expenseId = e.target.dataset.id;
+            try {
+                const allExpenses = getStoredExpenses();
+                const expenseToEdit = allExpenses.find(exp => exp.id === expenseId);
+
+                if (expenseToEdit) {
+                    expenseDateInput.value = expenseToEdit.date;
+                    expenseBusinessSelect.value = expenseToEdit.business;
+                    expenseCategorySelect.value = expenseToEdit.category;
+                    expenseAmountInput.value = expenseToEdit.amount;
+                    expenseDescriptionInput.value = expenseToEdit.description;
+                    editExpenseIdInput.value = expenseToEdit.id;
+
+                    submitExpenseButton.textContent = 'Update Expense';
+                    submitExpenseButton.style.backgroundColor = 'var(--warning-orange)';
+                    submitExpenseButton.onmouseover = () => submitExpenseButton.style.backgroundColor = 'var(--warning-orange-dark)';
+                    submitExpenseButton.onmouseout = () => submitExpenseButton.style.backgroundColor = 'var(--warning-orange)';
+                } else {
+                    Swal.fire('Error', 'Expense not found for editing.', 'error');
+                }
+            } catch (error) {
+                console.error("Error fetching expense for edit:", error);
+                Swal.fire('Error', 'Could not load expense for editing.', 'error');
+            }
+        } else if (e.target.classList.contains('delete-expense-btn')) {
+            const expenseId = e.target.dataset.id;
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "You won't be able to revert this!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: 'var(--danger-red)',
+                cancelButtonColor: 'var(--medium-text)',
+                confirmButtonText: 'Yes, delete it!'
+            }).then(async (result) => {
+                if (result.isConfirmed) {
+                    try {
+                        let allExpenses = getStoredExpenses();
+                        allExpenses = allExpenses.filter(exp => exp.id !== expenseId);
+                        setStoredExpenses(allExpenses);
+                        Swal.fire(
+                            'Deleted!',
+                            'Your expense has been deleted.',
+                            'success'
+                        );
+                        const currentMonthSelected = monthFilter.value;
+                        renderIndividualExpenseList(activeDashboardBusiness, currentMonthSelected);
+                        renderAnalyticsLog(activeDashboardBusiness, currentMonthSelected);
+                    } catch (error) {
+                        console.error("Error deleting expense:", error);
+                        Swal.fire('Error', 'Failed to delete expense.', 'error');
+                    }
+                }
+            });
+        }
+    });
+
+    function resetExpenseFormState() {
+        expenseEntryForm.reset();
+        expenseDateInput.valueAsDate = new Date();
+        expenseBusinessSelect.value = activeDashboardBusiness;
+        editExpenseIdInput.value = '';
+        submitExpenseButton.textContent = 'Add Expense';
+        submitExpenseButton.style.backgroundColor = 'var(--primary-blue)';
+        submitExpenseButton.onmouseover = () => submitExpenseButton.style.backgroundColor = 'var(--primary-blue-dark)';
+        submitExpenseButton.onmouseout = () => submitExpenseButton.style.backgroundColor = 'var(--primary-blue)';
+    }
 
     monthFilter.addEventListener('change', () => {
-        const activeBusiness = document.querySelector('.business-nav-button.active');
-        if (activeBusiness) {
-            renderAnalyticsLog(activeBusiness.dataset.business, monthFilter.value); 
+        const activeBusinessBtn = document.querySelector('.business-nav-button.active');
+        if (activeBusinessBtn) {
+            activeDashboardBusiness = activeBusinessBtn.dataset.business;
+            renderAnalyticsLog(activeDashboardBusiness, monthFilter.value);
+            if (expenseManagementModal.style.display === 'block') {
+                renderIndividualExpenseList(activeDashboardBusiness, monthFilter.value);
+                expenseListMonthSpan.textContent = new Date(monthFilter.value + '-01').toLocaleString('en-US', { month: 'long', year: 'numeric' });
+            }
         }
     });
     
     logList.addEventListener('click', async (e) => { 
-        // Handle Kebab Menu Toggle
-        if (e.target.classList.contains('kebab-menu-button')) {
-            const actionMenu = e.target.nextElementSibling;
-            document.querySelectorAll('.action-menu.active').forEach(menu => {
-                if (menu !== actionMenu) menu.classList.remove('active');
-            });
-            actionMenu.classList.toggle('active');
-            e.stopPropagation(); 
-        } else if (!e.target.closest('.log-actions-container')) {
-            document.querySelectorAll('.action-menu.active').forEach(menu => {
-                menu.classList.remove('active');
-            });
-        }
-
-        // View Report Image
-        if (e.target.classList.contains('view-report-btn') && !e.target.disabled) {
-            document.querySelectorAll('.action-menu.active').forEach(menu => menu.classList.remove('active'));
-            const imgSrc = e.target.dataset.img-src; // Corrected to data-img-src
-            Swal.fire({ imageUrl: imgSrc, imageAlt: 'Uploaded Report', customClass: { image: 'swal2-image-modal' } });
-        }
-        // Edit Log Entry
-        if (e.target.classList.contains('edit-log-btn')) {
-            document.querySelectorAll('.action-menu.active').forEach(menu => menu.classList.remove('active'));
-
+        if (e.target.classList.contains('edit-day-btn')) {
             const entryId = e.target.dataset.id; 
             try {
-                const docRef = doc(db, 'reports', entryId);
-                const docSnap = await getDoc(docRef);
+                const allReports = getStoredReports();
+                const entryToEdit = allReports.find(report => report.id === entryId);
 
-                if (docSnap.exists()) {
-                    const entryToEdit = { id: docSnap.id, ...docSnap.data() };
-
+                if (entryToEdit) {
                     ownerDashboard.style.display = 'none';
                     staffView.style.display = 'block';
                     backToDashboardButtonContainer.style.display = 'block';
@@ -678,11 +1361,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     editEntryIdInput.value = entryToEdit.id;
 
                     submitReportButton.textContent = 'Update Report';
-                    submitReportButton.style.backgroundColor = '#ff9800';
-                    submitReportButton.onmouseover = () => submitReportButton.style.backgroundColor = '#e68a00';
-                    submitReportButton.onmouseout = () => submitReportButton.style.backgroundColor = '#ff9800';
-
-                    document.getElementById('report-upload').value = ''; 
+                    submitReportButton.style.backgroundColor = 'var(--warning-orange)';
+                    submitReportButton.onmouseover = () => submitReportButton.style.backgroundColor = 'var(--warning-orange-dark)';
+                    submitReportButton.onmouseout = () => submitReportButton.style.backgroundColor = 'var(--warning-orange)';
                 } else {
                     Swal.fire('Error', 'Report not found for editing.', 'error');
                 }
@@ -691,113 +1372,88 @@ document.addEventListener('DOMContentLoaded', () => {
                 Swal.fire('Error', 'Could not load report for editing.', 'error');
             }
         }
-        // Delete Log Entry
-        if (e.target.classList.contains('delete-log-btn')) {
-            document.querySelectorAll('.action-menu.active').forEach(menu => menu.classList.remove('active'));
-
-            const entryId = e.target.dataset.id; 
-            const businessName = e.target.dataset.business;
-            const currentMonth = monthFilter.value;
-
-            Swal.fire({
-                title: 'Are you sure?',
-                text: "You won't be able to revert this! This will also delete the uploaded image.",
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Yes, delete it!'
-            }).then(async (result) => { 
-                if (result.isConfirmed) {
-                    try {
-                        const docRef = doc(db, 'reports', entryId);
-                        const docSnap = await getDoc(docRef);
-                        const imageUrl = docSnap.exists() ? docSnap.data().imageUrl : null;
-
-                        await deleteDoc(docRef); // Delete Firestore document
-
-                        if (imageUrl) {
-                            // If an image was associated, try to delete it from Storage
-                            const imageRef = ref(storage, imageUrl); // Use ref directly with URL
-                            await deleteObject(imageRef);
-                        }
-                        
-                        Swal.fire('Deleted!', 'Your report and image have been deleted.', 'success');
-                        
-                        const activeBusiness = document.querySelector('.business-nav-button.active');
-                        if (activeBusiness && activeBusiness.dataset.business === businessName) {
-                            renderAnalyticsLog(businessName, currentMonth); 
-                        }
-                    } catch (error) {
-                        console.error("Error deleting document or image:", error);
-                        Swal.fire('Error', 'Failed to delete report or associated image.', 'error');
-                    }
-                }
-            });
-        }
-    });
-
-    // Close action menus if clicking anywhere on the document (not on the menu itself)
-    document.addEventListener('click', (e) => {
-        if (!e.target.closest('.log-actions-container')) {
-            document.querySelectorAll('.action-menu.active').forEach(menu => {
-                menu.classList.remove('active');
-            });
-        }
     });
 
 
     // --- CSV EXPORT ---
     exportCsvButton.addEventListener('click', async () => { 
-        const activeBusiness = document.querySelector('.business-nav-button.active').dataset.business;
+        const activeBusinessBtn = document.querySelector('.business-nav-button.active');
+        if (!activeBusinessBtn) {
+            Swal.fire('No Business Selected', 'Please select a business first.', 'info');
+            return;
+        }
+        const activeBusiness = activeBusinessBtn.dataset.business;
         const currentMonth = monthFilter.value;
 
         try {
-            const startDate = currentMonth + '-01';
-            const year = parseInt(currentMonth.substring(0, 4));
-            const monthNum = parseInt(currentMonth.substring(5, 7));
-            const nextMonthDate = new Date(year, monthNum, 1);
-            const endDate = nextMonthDate.toISOString().slice(0, 7) + '-01';
+            const allReports = getStoredReports();
+            const allExpenses = getStoredExpenses();
 
-            const q = query(
-                reportsCollectionRef,
-                where('business', '==', activeBusiness),
-                where('date', '>=', startDate),
-                where('date', '<', endDate),
-                orderBy('date', 'desc')
-            );
-            const querySnapshot = await getDocs(q);
+            const filteredReports = allReports.filter(item => {
+                const itemDate = new Date(item.date + 'T00:00:00');
+                const filterDate = new Date(currentMonth + '-01T00:00:00');
+                return item.business === activeBusiness &&
+                       itemDate.getFullYear() === filterDate.getFullYear() &&
+                       itemDate.getMonth() === filterDate.getMonth();
+            });
 
-            if (querySnapshot.empty) {
+            const filteredExpenses = allExpenses.filter(item => {
+                const itemDate = new Date(item.date + 'T00:00:00');
+                const filterDate = new Date(currentMonth + '-01T00:00:00');
+                return item.business === activeBusiness &&
+                       itemDate.getFullYear() === filterDate.getFullYear() &&
+                       itemDate.getMonth() === filterDate.getMonth();
+            });
+
+            const dailyExpensesMap = new Map();
+            filteredExpenses.forEach(exp => {
+                dailyExpensesMap.set(exp.date, (dailyExpensesMap.get(exp.date) || 0) + exp.amount);
+            });
+
+            const allDates = new Set();
+            filteredReports.forEach(report => allDates.add(report.date));
+            dailyExpensesMap.forEach((_amount, date) => allDates.add(date));
+            const sortedDates = Array.from(allDates).sort((a, b) => new Date(a) - new Date(b));
+
+            if (sortedDates.length === 0) {
                 Swal.fire('No Data', 'No entries to export for the selected month and business.', 'info');
                 return;
             }
 
             let csvContent = "data:text/csv;charset=utf-8,";
-            csvContent += "Business,Date,Cash on Hand,Total Sales,Report Image URL\n"; 
+            csvContent += "Business,Date,Gross Sales,Expenses,Net Cash Flow,Cash Collected,Report Image URL\n";
 
-            let currentMonthTotalCash = 0;
-            let currentMonthTotalSales = 0;
+            let currentMonthTotalCashCollected = 0;
+            let currentMonthTotalGrossSales = 0;
+            let currentMonthTotalExpenses = 0;
 
-            querySnapshot.forEach(documentSnapshot => {
-                const item = documentSnapshot.data();
-                currentMonthTotalCash += item.cashOnHand;
-                currentMonthTotalSales += item.sales;
+            sortedDates.forEach(date => {
+                const reportForDate = filteredReports.find(item => item.date === date);
+                const dailyTotalExpenses = dailyExpensesMap.get(date) || 0;
 
-                const sales = item.sales.toFixed(2);
-                const cashOnHand = item.cashOnHand.toFixed(2);
-                const imageUrl = item.imageUrl || "N/A"; 
-                csvContent += `${item.business},${item.date},${cashOnHand},${sales},"${imageUrl}"\n`;
+                const sales = reportForDate ? reportForDate.sales : 0;
+                const cashOnHand = reportForDate ? reportForDate.cashOnHand : 0;
+                const netCashFlow = sales - dailyTotalExpenses;
+
+                currentMonthTotalGrossSales += sales;
+                currentMonthTotalCashCollected += cashOnHand;
+                currentMonthTotalExpenses += dailyTotalExpenses;
+
+                const salesFormatted = sales.toFixed(2);
+                const cashOnHandFormatted = cashOnHand.toFixed(2);
+                const dailyExpensesFormatted = dailyTotalExpenses.toFixed(2);
+                const netCashFlowFormatted = netCashFlow.toFixed(2);
+                const imageUrl = reportForDate?.imageUrl || "N/A";
+
+                csvContent += `${activeBusiness},${date},${salesFormatted},${dailyExpensesFormatted},${netCashFlowFormatted},${cashOnHandFormatted},"${imageUrl}"\n`;
             });
 
-            // Add totals row to CSV - ONLY CASH ON HAND TOTAL
-            csvContent += `Total for ${new Date(currentMonth + '-01').toLocaleString('en-US', { month: 'long', year: 'numeric' })},,${currentMonthTotalCash.toFixed(2)},,\n`; 
-
+            csvContent += `Total for ${new Date(currentMonth + '-01').toLocaleString('en-US', { month: 'long', year: 'numeric' })},,${currentMonthTotalGrossSales.toFixed(2)},${currentMonthTotalExpenses.toFixed(2)},${(currentMonthTotalGrossSales - currentMonthTotalExpenses).toFixed(2)},${currentMonthTotalCashCollected.toFixed(2)},,\n`; 
 
             const encodedUri = encodeURI(csvContent);
             const link = document.createElement("a");
             link.setAttribute("href", encodedUri);
-            link.setAttribute("download", `${activeBusiness}_${currentMonth}_reports.csv`);
+            link.setAttribute("download", `${activeBusiness}_${currentMonth}_reports_expenses.csv`);
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
@@ -812,26 +1468,38 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- NAVIGATION & LOGIN ---
     businessNavButtons.addEventListener('click', (e) => {
         if (e.target.tagName === 'BUTTON') {
-            const businessName = e.target.dataset.business;
+            activeDashboardBusiness = e.target.dataset.business;
             document.querySelectorAll('.business-nav-button').forEach(btn => btn.classList.remove('active'));
             e.target.classList.add('active');
 
-            document.getElementById('analytics-title').textContent = `${businessName} Analytics`;
+            document.getElementById('analytics-title').textContent = `${activeDashboardBusiness} Analytics`;
             
             const currentMonthSelected = monthFilter.value;
-            renderAnalyticsLog(businessName, currentMonthSelected); 
+            renderAnalyticsLog(activeDashboardBusiness, currentMonthSelected); 
+
+            // Only update if expense view is active, otherwise it will be set when opening the expense view
+            if (expenseManagementModal.style.display === 'block') {
+                expenseBusinessSelect.value = activeDashboardBusiness;
+                currentExpenseBusinessSpan.textContent = activeDashboardBusiness;
+                renderIndividualExpenseList(activeDashboardBusiness, currentMonthSelected);
+            }
         }
     });
     
+    // Settings Icon (Owner Login)
     settingsIcon.addEventListener('click', () => {
         Swal.fire({
             title: 'Owner Access', input: 'password', inputPlaceholder: 'Enter password',
             showCancelButton: true, confirmButtonText: 'Login', showLoaderOnConfirm: true,
+            confirmButtonColor: 'var(--primary-blue)',
+            cancelButtonColor: 'var(--medium-text)',
             preConfirm: (p) => (p === OWNER_PASSWORD ? true : Swal.showValidationMessage('Incorrect Password')),
         }).then((result) => {
             if (result.isConfirmed) {
+                loggedInAsOwner = true; // Set owner login flag
                 staffView.style.display = 'none';
                 ownerDashboard.style.display = 'block'; 
+                expenseManagementModal.style.display = 'none';
                 backToDashboardButtonContainer.style.display = 'none'; 
                 
                 const firstBusinessButton = document.querySelector('.business-nav-button');
@@ -839,14 +1507,86 @@ document.addEventListener('DOMContentLoaded', () => {
                     firstBusinessButton.click();
                 } else {
                     document.getElementById('analytics-title').textContent = `Welcome, Owner!`;
-                    logList.innerHTML = `<li style="text-align:center; padding:20px; color:#606770;">No businesses configured. Add an entry in staff view.</li>`;
+                    const cumulativeStatsDiv = document.getElementById('cumulative-stats');
+                    cumulativeStatsDiv.innerHTML = `
+                        <h2>Cumulative Business Statistics</h2>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon">📅</div> 
+                                <p class="stat-label" id="monthly-sales-label">Monthly Gross Sales</p>
+                                <p class="stat-value" id="monthly-total-sales">₱0.00</p>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">💸</div> 
+                                <p class="stat-label">Monthly Expenses</p>
+                                <p class="stat-value" id="monthly-total-expenses">₱0.00</p>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">📊</div>
+                                <p class="stat-label">Monthly Net Cash Flow</p>
+                                <p class="stat-value" id="monthly-net-cash-flow">₱0.00</p>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">📈</div> 
+                                <p class="stat-label">Average Daily Sales</p>
+                                <p class="stat-value" id="average-daily-sales">₱0.00</p>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">🏆</div> 
+                                <p class="stat-label">Highest Daily Sales</p>
+                                <p class="stat-value" id="highest-daily-sales">₱0.00</p>
+                                <p class="stat-sub-label" id="highest-sales-date">(N/A)</p>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">📉</div> 
+                                <p class="stat-label">Lowest Daily Sales</p>
+                                <p class="stat-value" id="lowest-daily-sales">₱0.00</p>
+                                <p class="stat-sub-label" id="lowest-sales-date">(N/A)</p>
+                            </div>
+                        </div>
+                    `;
+                    logList.innerHTML = `<li class="log-header">
+                                            <span>Date</span>
+                                            <span class="text-right">Gross Sales</span> 
+                                            <span class="text-right">Expenses</span>
+                                            <span class="text-right">Net Cash Flow</span>
+                                            <span class="text-right">Cash Collected</span> 
+                                            <span style="text-align:center;">Actions</span>
+                                        </li>
+                                        <li style="text-align:center; padding:20px; color:var(--medium-text);">No businesses configured. Add an entry in staff view.</li>`;
+                    
+                    updateCumulativeStatElements();
+
+                    monthlyTotalSalesSpan.textContent = currencyFormatter.format(0);
+                    monthlySalesLabel.textContent = `Total for ${new Date(monthFilter.value + '-01').toLocaleString('en-US', { month: 'long', year: 'numeric' })}: Gross Sales`;
+                    monthlyTotalExpensesSpan.textContent = currencyFormatter.format(0);
+                    monthlyNetCashFlowSpan.textContent = currencyFormatter.format(0);
+                    averageDailySalesSpan.textContent = currencyFormatter.format(0);
+                    highestDailySalesSpan.textContent = currencyFormatter.format(0);
+                    highestSalesDateSpan.textContent = 'N/A';
+                    lowestDailySalesSpan.textContent = currencyFormatter.format(0);
+                    lowestSalesDateSpan.textContent = 'N/A';
                 }
             }
         });
     });
 
+    function updateCumulativeStatElements() {
+        window.monthlyTotalSalesSpan = document.getElementById('monthly-total-sales');
+        window.monthlySalesLabel = document.getElementById('monthly-sales-label');
+        window.monthlyTotalExpensesSpan = document.getElementById('monthly-total-expenses');
+        window.monthlyNetCashFlowSpan = document.getElementById('monthly-net-cash-flow');
+        window.averageDailySalesSpan = document.getElementById('average-daily-sales');
+        window.highestDailySalesSpan = document.getElementById('highest-daily-sales');
+        window.highestSalesDateSpan = document.getElementById('highest-sales-date');
+        window.lowestDailySalesSpan = document.getElementById('lowest-daily-sales');
+        window.lowestSalesDateSpan = document.getElementById('lowest-sales-date');
+    }
+
     logoutButton.addEventListener('click', () => {
+        loggedInAsOwner = false; // Reset owner login flag
         ownerDashboard.style.display = 'none';
+        expenseManagementModal.style.display = 'none';
         staffView.style.display = 'block';
         resetStaffFormState(); 
         backToDashboardButtonContainer.style.display = 'none';
@@ -859,10 +1599,75 @@ document.addEventListener('DOMContentLoaded', () => {
         backToDashboardButtonContainer.style.display = 'none';
         resetStaffFormState();
         
-        const activeBusiness = document.querySelector('.business-nav-button.active');
-        if (activeBusiness) {
-            renderAnalyticsLog(activeBusiness.dataset.business, monthFilter.value);
+        const activeBusinessBtn = document.querySelector('.business-nav-button.active');
+        if (activeBusinessBtn) {
+            activeDashboardBusiness = activeBusinessBtn.dataset.business;
+            renderAnalyticsLog(activeDashboardBusiness, monthFilter.value);
         }
+    });
+
+    // Handle "Manage Expenses" button in Staff View
+    manageExpensesInStaffButton.addEventListener('click', () => {
+        if (!loggedInAsOwner) {
+            Swal.fire({
+                title: 'Owner Access Required', 
+                text: 'Please log in as owner to manage expenses.',
+                icon: 'info',
+                input: 'password', 
+                inputPlaceholder: 'Enter password',
+                showCancelButton: true, 
+                confirmButtonText: 'Login', 
+                showLoaderOnConfirm: true,
+                confirmButtonColor: 'var(--primary-blue)',
+                cancelButtonColor: 'var(--medium-text)',
+                preConfirm: (p) => (p === OWNER_PASSWORD ? true : Swal.showValidationMessage('Incorrect Password')),
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    loggedInAsOwner = true;
+                    // Now logged in, proceed to expense management
+                    navigateToExpenseManagement();
+                }
+            });
+        } else {
+            // Already logged in, go directly to expense management
+            navigateToExpenseManagement();
+        }
+    });
+
+    // Helper function to navigate to expense management
+    function navigateToExpenseManagement() {
+        const activeBusinessBtn = document.querySelector('.business-nav-button.active');
+        // If the owner dashboard was never opened, or no business was selected on it
+        if (!activeBusinessBtn) {
+            Swal.fire('No Business Selected', 'Please select a business from the Analytics Dashboard first.', 'info');
+            // Navigate to owner dashboard if no business selected
+            staffView.style.display = 'none';
+            ownerDashboard.style.display = 'block';
+            expenseManagementModal.style.display = 'none';
+            return;
+        }
+
+        staffView.style.display = 'none';
+        ownerDashboard.style.display = 'none';
+        expenseManagementModal.style.display = 'block';
+        
+        activeDashboardBusiness = activeBusinessBtn.dataset.business;
+        currentExpenseBusinessSpan.textContent = activeDashboardBusiness;
+        expenseBusinessSelect.value = activeDashboardBusiness;
+        expenseBusinessSelect.disabled = true;
+
+        const currentMonthSelected = monthFilter.value;
+        expenseListMonthSpan.textContent = new Date(currentMonthSelected + '-01').toLocaleString('en-US', { month: 'long', year: 'numeric' });
+        
+        resetExpenseFormState();
+        renderIndividualExpenseList(activeDashboardBusiness, currentMonthSelected);
+    }
+
+
+    backToAnalyticsButton.addEventListener('click', () => {
+        expenseManagementModal.style.display = 'none';
+        ownerDashboard.style.display = 'block';
+        renderAnalyticsLog(activeDashboardBusiness, monthFilter.value);
     });
 
     function resetStaffFormState() {
@@ -870,30 +1675,28 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('entry-date').valueAsDate = new Date();
         editEntryIdInput.value = '';
         submitReportButton.textContent = 'Submit Report';
-        submitReportButton.style.backgroundColor = '#1877f2';
-        submitReportButton.onmouseover = () => submitReportButton.style.backgroundColor = '#166fe5';
-        submitReportButton.onmouseout = () => submitReportButton.style.backgroundColor = '#1877f2';
+        submitReportButton.style.backgroundColor = 'var(--primary-blue)';
+        submitReportButton.onmouseover = () => submitReportButton.style.backgroundColor = 'var(--primary-blue-dark)';
+        submitReportButton.onmouseout = () => submitReportButton.style.backgroundColor = 'var(--primary-blue)';
     }
 
 
-    // --- STAFF FORM with IMAGE to FIREBASE STORAGE CONVERSION ---
+    // --- STAFF FORM (using local storage) ---
     
     dataEntryForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const reportFile = document.getElementById('report-upload').files[0];
-        let imageUrl = null; 
-        let existingImageUrl = null; 
-
+        
         const business = document.getElementById('business-select').value;
         const date = document.getElementById('entry-date').value;
         const sales = parseFloat(document.getElementById('total-sales').value);
         const cashOnHand = parseFloat(document.getElementById('cash-on-hand').value);
+        
 
         if (!business || !date || isNaN(sales) || isNaN(cashOnHand)) {
             Swal.fire('Error', 'Please fill out all required fields with valid numbers.', 'error'); return;
         }
         
-        const entryData = { business, date, sales, cashOnHand };
+        const entryData = { business, date, sales, cashOnHand, imageUrl: null };
         const editId = editEntryIdInput.value;
         
         Swal.fire({
@@ -903,92 +1706,71 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         try {
-            if (reportFile) {
-                // Determine the correct path for the image in Firebase Storage
-                const storagePath = `reports_images/${business}/${date}_${reportFile.name}`;
-                const storageRefInstance = ref(storage, storagePath);
-                
-                const snapshot = await uploadBytes(storageRefInstance, reportFile);
-                imageUrl = await getDownloadURL(snapshot.ref);
-                entryData.imageUrl = imageUrl;
-            } else if (editId) {
-                const docRef = doc(db, 'reports', editId);
-                const docSnap = await getDoc(docRef);
-                if (docSnap.exists() && docSnap.data().imageUrl) {
-                    existingImageUrl = docSnap.data().imageUrl;
-                    entryData.imageUrl = existingImageUrl; 
-                }
-            }
+            let allReports = getStoredReports();
 
             if (editId) { 
-                const docRef = doc(db, 'reports', editId);
-                await updateDoc(docRef, entryData);
-                Swal.fire({ title: 'Success!', text: 'Report updated successfully.', icon: 'success', timer: 2000, showConfirmButton: false });
-                
-                ownerDashboard.style.display = 'block'; 
-                staffView.style.display = 'none';
-                backToDashboardButtonContainer.style.display = 'none';
-                
-                const activeBusiness = document.querySelector('.business-nav-button.active');
-                if (activeBusiness) {
-                    renderAnalyticsLog(activeBusiness.dataset.business, monthFilter.value);
+                const reportIndex = allReports.findIndex(report => report.id === editId);
+                if (reportIndex > -1) {
+                    allReports[reportIndex] = { id: editId, ...entryData };
+                    setStoredReports(allReports);
+                    Swal.fire({ title: 'Success!', text: 'Report updated successfully.', icon: 'success', timer: 2000, showConfirmButton: false });
+                    
+                    ownerDashboard.style.display = 'block'; 
+                    staffView.style.display = 'none';
+                    backToDashboardButtonContainer.style.display = 'none';
+                    
+                    const activeBusinessBtn = document.querySelector('.business-nav-button.active');
+                    if (activeBusinessBtn) {
+                         activeDashboardBusiness = activeBusinessBtn.dataset.business;
+                        renderAnalyticsLog(activeDashboardBusiness, monthFilter.value);
+                    }
+                    resetStaffFormState();
+                } else {
+                    Swal.fire('Error', 'Report not found for update.', 'error');
                 }
-                resetStaffFormState();
 
             } else { 
-                const q = query(
-                    reportsCollectionRef,
-                    where('business', '==', business),
-                    where('date', '==', date)
-                );
-                const querySnapshot = await getDocs(q);
+                const existingEntry = allReports.find(report => report.business === business && report.date === date);
                 
-                if (!querySnapshot.empty) {
+                if (existingEntry) {
                     Swal.fire({
                         title: 'Duplicate Entry!',
                         text: `A report for ${business} on ${formatDate(date)} already exists. Do you want to overwrite it?`,
                         icon: 'warning',
                         showCancelButton: true,
-                        confirmButtonColor: '#3085d6',
-                        cancelButtonColor: '#d33',
+                        confirmButtonColor: 'var(--primary-blue)',
+                        cancelButtonColor: 'var(--danger-red)',
                         confirmButtonText: 'Yes, overwrite!'
                     }).then(async (result) => {
                         if (result.isConfirmed) {
-                            const existingDocId = querySnapshot.docs[0].id;
-                            const existingData = querySnapshot.docs[0].data();
-
-                            if (imageUrl && existingData.imageUrl && existingData.imageUrl !== imageUrl) {
-                                try {
-                                    const oldImageRef = ref(storage, existingData.imageUrl);
-                                    await deleteObject(oldImageRef);
-                                } catch (imgError) {
-                                    console.warn("Could not delete old image:", imgError); 
+                            const reportIndex = allReports.findIndex(report => report.id === existingEntry.id);
+                            if (reportIndex > -1) {
+                                allReports[reportIndex] = { id: existingEntry.id, ...entryData };
+                                setStoredReports(allReports);
+                                Swal.fire({ title: 'Success!', text: 'Report overwritten successfully.', icon: 'success', timer: 2000, showConfirmButton: false });
+                                dataEntryForm.reset();
+                                document.getElementById('entry-date').valueAsDate = new Date();
+                                const activeBusinessBtn = document.querySelector('.business-nav-button.active');
+                                if (activeBusinessBtn && activeBusinessBtn.dataset.business === business) {
+                                    activeDashboardBusiness = activeBusinessBtn.dataset.business;
+                                    renderAnalyticsLog(activeDashboardBusiness, monthFilter.value);
                                 }
-                            } else if (!imageUrl && existingData.imageUrl) {
-                                entryData.imageUrl = existingData.imageUrl;
-                            }
-
-                            const docRef = doc(db, 'reports', existingDocId);
-                            await updateDoc(docRef, entryData);
-                            Swal.fire({ title: 'Success!', text: 'Report overwritten successfully.', icon: 'success', timer: 2000, showConfirmButton: false });
-                            dataEntryForm.reset();
-                            document.getElementById('entry-date').valueAsDate = new Date();
-                            const activeBusiness = document.querySelector('.business-nav-button.active');
-                            if (activeBusiness && activeBusiness.dataset.business === business) {
-                                renderAnalyticsLog(business, monthFilter.value);
                             }
                         } else {
                             Swal.close(); 
                         }
                     });
                 } else {
-                    await addDoc(reportsCollectionRef, entryData); // Add new document
+                    entryData.id = Date.now().toString();
+                    allReports.push(entryData);
+                    setStoredReports(allReports);
                     Swal.fire({ title: 'Success!', text: 'Report submitted successfully.', icon: 'success', timer: 2000, showConfirmButton: false });
                     dataEntryForm.reset();
                     document.getElementById('entry-date').valueAsDate = new Date();
-                    const activeBusiness = document.querySelector('.business-nav-button.active');
-                    if (activeBusiness && activeBusiness.dataset.business === business) {
-                        renderAnalyticsLog(business, monthFilter.value);
+                    const activeBusinessBtn = document.querySelector('.business-nav-button.active');
+                    if (activeBusinessBtn && activeBusinessBtn.dataset.business === business) {
+                        activeDashboardBusiness = activeBusinessBtn.dataset.business;
+                        renderAnalyticsLog(activeDashboardBusiness, monthFilter.value);
                     }
                 }
             }
@@ -1000,8 +1782,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- INITIALIZATION ---
     document.getElementById('entry-date').valueAsDate = new Date();
+    expenseDateInput.valueAsDate = new Date();
     const today = new Date();
     monthFilter.value = today.toISOString().slice(0, 7);
+    updateCumulativeStatElements();
+
 });
 </script>
 
